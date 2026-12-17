@@ -45,6 +45,11 @@ if selected_country != 'All':
 else:
     filtered_df = df[df['published_day_of_week'].isin(selected_day)]
 
+# Stop early if the filters leave nothing to show
+if filtered_df.empty:
+    st.warning("No videos match these filters. Please select at least one day.")
+    st.stop()
+
 # KPI metrics
 st.markdown("---")
 col1, col2, col3, col4 = st.columns(4)
@@ -94,9 +99,9 @@ with col1:
 with col2:
     st.subheader("👀 Views vs Likes")
     fig, ax = plt.subplots(figsize=(8,5))
-    sns.scatterplot(data=filtered_df.sample(500), x='views', y='likes',
+    sns.scatterplot(data=filtered_df.sample(min(500, len(filtered_df))), x='views', y='likes',
                     alpha=0.5, color='coral', ax=ax)
     st.pyplot(fig)
 
 st.markdown("---")
-st.markdown("Built with ❤️ by Laasya Sree | 2nd Year AI & DS")
+st.markdown("Built with ❤️ by Laasya Sree | 3rd Year AI & DS")
