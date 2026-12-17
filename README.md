@@ -1,76 +1,64 @@
-\# 📊 YouTube Trending Videos - Social Media Analysis
+# 📊 YouTube Trending Videos - Social Media Analysis
 
+## 🔍 Overview
 
+Analysis of a YouTube trending videos dataset to uncover patterns in views, engagement, upload timing, and channel performance across four countries (US, UK, Canada, France). It also includes title sentiment analysis, a view count prediction model, and an interactive Streamlit dashboard.
 
-\## 🔍 Overview
+## 📁 Project Structure
 
-Analysis of YouTube trending videos dataset to uncover patterns in views, engagement, upload timing, and channel performance across multiple countries.
+- `data/` - Raw dataset (161,470 trending records)
+- `notebooks/` - Jupyter notebooks with full analysis (main one: `social-trend-analyzer.ipynb`)
+- `visuals/` - Generated charts and graphs
+- `app.py` - Streamlit dashboard
 
+## 📈 Key Insights
 
+- 🏆 Top trending channels and their frequency
+- 📅 Best days and times to upload for trending
+- 🌍 Average views by country
+- ❤️ Engagement rate distribution
+- 👀 Most viewed trending videos
 
-\## 📁 Project Structure
+## 💬 Sentiment Analysis
 
-\- `data/` - Raw dataset
+TextBlob labels each video title as positive, negative or neutral.
 
-\- `notebooks/` - Jupyter notebooks with full analysis
+| Sentiment | Records |
+|-----------|---------|
+| Neutral | 107,715 |
+| Positive | 35,713 |
+| Negative | 18,042 |
 
-\- `visuals/` - Generated charts and graphs
+## 🤖 View Count Prediction
 
+A Linear Regression model (scikit-learn) predicts views from likes, dislikes, comment count, category and title sentiment, using an 80/20 train-test split.
 
+| Metric | Score |
+|--------|-------|
+| R² | 0.72 |
+| Mean Absolute Error | 1,437,108 views |
 
-\## 📈 Key Insights
+## 🖥️ Dashboard
 
-\- 🏆 Top trending channels and their frequency
+The Streamlit dashboard has country and day filters, summary metrics, and charts for top channels, posting days, sentiment, and views vs likes.
 
-\- 📅 Best days and times to upload for trending
+## 🛠️ Tools Used
 
-\- 🌍 Average views by country
+- Python
+- Pandas & NumPy
+- Matplotlib & Seaborn
+- Scikit-learn
+- TextBlob
+- Streamlit
+- Jupyter Notebook
 
-\- ❤️ Engagement rate distribution
+## 🚀 How to Run
 
-\- 👀 Most viewed trending videos
+1. Clone this repo
+2. Install dependencies: `pip install -r requirements.txt`
+3. For the analysis, open `notebooks/` in Jupyter Notebook and run all cells
+4. For the dashboard, run `streamlit run app.py`
 
+## 👩‍💻 Author
 
-
-\## 🛠️ Tools Used
-
-\- Python
-
-\- Pandas \& NumPy
-
-\- Matplotlib \& Seaborn
-
-\- Jupyter Notebook
-
-
-
-\## 🚀 How to Run
-
-1\. Clone this repo
-
-2\. Install dependencies: `pip install -r requirements.txt`
-
-3\. Open `notebooks/` in Jupyter Notebook
-
-4\. Run all cells!
-
-
-
-\## 👩‍💻 Author
-
-Laasya Sree — 2nd Year AI \& DS Student
-
-```
-
-
-
-Save the file, then push again:
-
-```
-
-git add README.md
-
-git commit -m "Add project README"
-
-git push origin main
-
+Laasya Sree — 3rd Year AI & DS Student
